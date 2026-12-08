@@ -225,9 +225,6 @@ export function ApplyPage() {
 						noValidate
 						aria-labelledby="apply-title"
 					>
-						<p className="form-number">
-							Form HR-7 · Application for employment
-						</p>
 						<h1 id="apply-title">Apply to Acme Corp.</h1>
 						<p className="form-lede">
 							Upload your CV as a PDF. Karen, head of Human Resources, reads
@@ -302,6 +299,13 @@ export function ApplyPage() {
 						</button>
 						<p className="form-fine" id="cv-hint">
 							PDF up to 5 MB. Deleted once Karen has read it.
+						</p>
+						{/* Printed forms carry their number in the bottom margin. */}
+						<p className="form-id">
+							<span>
+								Form <strong>HR-7</strong>
+							</span>
+							<span>Application for employment</span>
 						</p>
 						{isDragging && (
 							<div className="drop-overlay" aria-hidden="true">

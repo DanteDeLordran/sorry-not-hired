@@ -1,26 +1,31 @@
-# Dry Signals
+# Logo: Hard no
 
-Rounded forms carry blunt gestures. A generous outer silhouette offers familiarity; a single inner mark introduces friction. Every curve and endpoint is meticulously crafted so the smallest shape carries the full attitude.
+The logo is the rubber stamp Karen uses on every letter, reduced to one word: **NO** inside a ruled box, tilted like a stamp that was pressed in a hurry. It uses the same vermilion ink as the "SORRY, NOT HIRED" stamp at the bottom of each letter, so the logo and the app's best moment are the same object.
 
-Warm mineral orange and uncoated ivory create an approachable surface with an uncompromising center. Flat color keeps the material honest, with no gloss or ornament competing for attention.
+## Construction
 
-Scale is the discipline: each gesture must read as clearly in a browser tab as on a large identity tile. Painstaking attention to stroke weight, optical centering, and open counters makes reduction feel intentional rather than compromised.
+- **Letters:** Archivo at width 75 and weight 900, converted to outlines. The SVGs need no web font.
+- **Small sizes** (favicon, site header): one 5.5-unit border, letters 21 units tall, tilted 7°. This is the version that stays readable at 16px.
+- **Large sizes** (home-screen icon, social card): a heavy outer rule and a thin inner rule, letters 14 units tall, tilted 9°, matching the letter stamp. The home-screen icon adds the same rough-ink texture as the letter stamp and sits on letter paper (`#fbf8f1`).
+- **Ink:** `#c4352a` on paper, `#d6402f` for the transparent favicon so it holds on light and dark tab bars, and `#e2513f` (`--brand`) on the green desk.
 
-A steady grid allows small differences to become expressive. Quiet serif headings and precise sans-serif labels provide just enough context; the symbol does the speaking. Master-level execution lives in the spacing, with every sample given equal room and equal visual weight.
+## Files
 
-Humor emerges from restraint. A refusal, an indifferent stare, a small warning: each is a complete thought. The final composition should feel like the product of deep expertise and countless refinements, with nothing added merely to fill the silence.
+| Use | File |
+|---|---|
+| Browser tab | `../public/favicon.svg`, `../public/favicon.ico` (16, 32, 48) |
+| Home screen | `../public/apple-touch-icon.png` (180) |
+| Site header | `BrandMark` in `../src/components/SiteChrome.tsx` (the small version, cropped to the stamp) |
+| Social card | `../public/og-image.png` |
+| Master, large version | `logo-options/hard-no.svg` |
 
 ## Decision
 
-**Raised brow** is the chosen mark. `../public/favicon.svg` is the same file as `favicon-options/raised-brow.svg`.
+**Hard no** replaced the earlier raised-brow speech bubble on an orange tile. The bubble read as a generic chat-app icon, and its orange did not belong to the navy and vermilion of Acme's stationery.
 
-## Candidates
+The comparison sheet is `logo-options.png`. The two directions that were not chosen are also in `logo-options/`:
 
-1. **Hard no** — a direct rejection cross; the clearest tiny-size silhouette.
-2. **Deadpan** — Karen's unimpressed face; the strongest character-led option.
-3. **Roasted** — a flame that references the product's purpose.
-4. **Red flag** — a flag for a résumé full of warning signs.
-5. **Denied** — a barred circle, like an application stamped closed.
-6. **Raised brow** — a skeptical expression with a little more personality.
+1. **Stamped letter** (`stamped-letter.svg`): a sheet of letterhead with the stamp across it. Clear, but it reads like a stock document icon.
+2. **no.** (`no-monogram.svg`): a lowercase monogram in the wordmark's typeface on a navy square. Minimal, but it needs a tile to work as a favicon.
 
-The comparison sheet is `favicon-options.png`. Ready-to-use vector candidates are in `favicon-options/`; every candidate preserves the existing chat bubble, background shape, and colors.
+The retired speech-bubble candidates are kept in `favicon-options/` and `favicon-options.png` for reference.
