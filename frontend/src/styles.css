@@ -1,38 +1,49 @@
 @import url("https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Courier+Prime:wght@400;700&family=Mrs+Saint+Delafield&display=swap");
 
 /*
- * Letterhead: an HR desk. Form HR-7 sits on the left and stays in view;
- * Karen's typed letter sits on the right. One column under 900px.
- * The paper tokens stay light in dark mode because the letter is paper.
+ * An HR desk. Form HR-7 and Karen's letter are two sheets of paper on a green
+ * desk blotter, lit from above. The sheets stay paper in dark mode; only their
+ * brightness drops.
+ *
+ * Each surface sets its own --text, --muted, --line, --focus and --button-*
+ * tokens, so a control reads correctly on the blotter and on paper.
  */
 :root {
-	--desk: #d5dce5;
-	--desk-line: #b6c0cc;
-	--desk-ink: #20242c;
-	--desk-muted: #4a5568;
-	--form: #f7f9fb;
-	--field: #ffffff;
-	--title: #1b2a4e;
-	--button: #1b2a4e;
-	--button-ink: #ffffff;
-	--button-hover: #263c70;
-	--accent: #c62a33;
-	--error-bg: #fbe8e9;
-	--error-ink: #9c1d26;
-	--focus: #1b2a4e;
-	--paper: #ffffff;
-	--paper-ink: #20242c;
-	--paper-muted: #4a5568;
-	--letterhead: #1b2a4e;
-	--stamp: #c62a33;
-	--paper-shadow: rgba(20, 30, 50, 0.16);
-	--paper-drop: rgba(20, 30, 50, 0.42);
+	/* materials */
+	--blotter: #1e2b26;
+	--blotter-lit: #2d3e37;
+	--letter-stock: #fbf8f1;
+	--form-stock: #f3f0e7;
+	--field-stock: #fdfbf6;
+
+	/* inks */
+	--navy: #1b2a4e;
+	--navy-hover: #2b4176;
+	--type-ink: #24221e;
+	--type-muted: #5b5850;
+	--pen-ink: #1c2d5a;
+	--stamp-ink: #c4352a;
+	/* Stamp ink, lifted so the logo holds up on the blotter. */
+	--brand: #e2513f;
+	--highlighter: #f3e27b;
+	--rule: #6d7386;
+	--hairline: #d3cdbf;
+	--error-bg: #f7e0db;
+	--error-ink: #8f2318;
+
+	/* light on the blotter */
+	--desk-ink: #ece6d6;
+	--desk-muted: #a9b3a7;
+	--desk-line: rgba(236, 230, 214, 0.36);
+	--shadow-contact: rgba(5, 10, 8, 0.32);
+	--shadow-cast: rgba(5, 10, 8, 0.5);
 
 	--font-ui: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
 	--font-type: "Courier Prime", "Courier New", Courier, monospace;
 	--font-sign: "Mrs Saint Delafield", "Snell Roundhand", "Segoe Script", cursive;
 
-	color-scheme: light;
+	--ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
 	font-synthesis: none;
 	text-rendering: optimizeLegibility;
 	-webkit-font-smoothing: antialiased;
@@ -40,24 +51,14 @@
 
 @media (prefers-color-scheme: dark) {
 	:root {
-		--desk: #131a24;
-		--desk-line: #2f3b4c;
-		--desk-ink: #e6ebf2;
-		--desk-muted: #a6b1c2;
-		--form: #1b2330;
-		--field: #131a24;
-		--title: #e3eaf7;
-		--button: #dfe7f6;
-		--button-ink: #14203d;
-		--button-hover: #ffffff;
-		--accent: #f0707a;
-		--error-bg: #3b1c22;
-		--error-ink: #ffb8bd;
-		--focus: #9db8f0;
-		--paper: #eef0f3;
-		--paper-shadow: rgba(0, 0, 0, 0.4);
-		--paper-drop: rgba(0, 0, 0, 0.7);
-		color-scheme: dark;
+		--blotter: #121b17;
+		--blotter-lit: #1c2924;
+		--letter-stock: #ebe7dd;
+		--form-stock: #e4e0d5;
+		--field-stock: #eeeae1;
+		--hairline: #c8c2b4;
+		--shadow-contact: rgba(0, 0, 0, 0.45);
+		--shadow-cast: rgba(0, 0, 0, 0.7);
 	}
 }
 
@@ -65,11 +66,18 @@
 	box-sizing: border-box;
 }
 html {
-	background: var(--desk);
+	background: var(--blotter);
+	color-scheme: dark;
+	scrollbar-color: #4b5d55 var(--blotter);
 }
 body {
 	margin: 0;
-	background: var(--desk);
+	min-height: 100svh;
+	/* The desk lamp. */
+	background:
+		radial-gradient(80% 60% at 50% 0%, var(--blotter-lit), transparent)
+			no-repeat,
+		var(--blotter);
 	color: var(--desk-ink);
 	font: 16px/1.55 var(--font-ui);
 }
@@ -91,14 +99,15 @@ a {
 }
 a {
 	color: inherit;
+	text-underline-offset: 3px;
 }
 :focus-visible {
-	outline: 3px solid var(--focus);
+	outline: 2px solid var(--focus);
 	outline-offset: 3px;
 }
 ::selection {
-	background: #f4c7ca;
-	color: #20242c;
+	background: var(--highlighter);
+	color: var(--type-ink);
 }
 svg {
 	flex-shrink: 0;
@@ -114,6 +123,39 @@ svg {
 	clip-path: inset(50%);
 	white-space: nowrap;
 	border: 0;
+}
+
+/* ---------- surfaces ---------- */
+
+.page {
+	--text: var(--desk-ink);
+	--muted: var(--desk-muted);
+	--line: var(--desk-line);
+	--focus: var(--desk-ink);
+	--button-bg: var(--letter-stock);
+	--button-fg: var(--navy);
+	--button-hover-bg: #ffffff;
+	color: var(--text);
+}
+.hr-form,
+.letter,
+.share-dialog {
+	--text: var(--type-ink);
+	--muted: var(--type-muted);
+	--line: var(--hairline);
+	--focus: var(--navy);
+	--button-bg: var(--navy);
+	--button-fg: #ffffff;
+	--button-hover-bg: var(--navy-hover);
+	color: var(--text);
+	color-scheme: light;
+}
+.hr-form,
+.letter {
+	box-shadow:
+		0 1px 1px var(--shadow-contact),
+		0 3px 6px -2px var(--shadow-contact),
+		0 26px 48px -18px var(--shadow-cast);
 }
 
 /* ---------- page frame ---------- */
@@ -132,32 +174,32 @@ svg {
 	align-items: center;
 	justify-content: space-between;
 	gap: 16px;
-	padding-block: 20px;
-	border-bottom: 1px solid var(--desk-line);
+	padding-block: 24px;
 }
 .wordmark {
 	display: inline-flex;
 	align-items: center;
 	gap: 10px;
-	color: var(--desk-ink);
+	color: var(--text);
 	font-size: 20px;
 	font-weight: 700;
 	letter-spacing: -0.02em;
 	text-decoration: none;
 	white-space: nowrap;
 }
-.wordmark img {
-	width: 32px;
-	height: 32px;
+.brand-mark {
+	width: auto;
+	height: 28px;
+	color: var(--brand);
 }
 .wordmark-period {
-	color: var(--accent);
+	color: var(--brand);
 }
 .external-link {
 	display: inline-flex;
 	align-items: center;
 	gap: 6px;
-	color: var(--desk-ink);
+	color: var(--text);
 	font-size: 14px;
 	font-weight: 600;
 	text-decoration: none;
@@ -165,7 +207,6 @@ svg {
 }
 .external-link:hover {
 	text-decoration: underline;
-	text-underline-offset: 3px;
 }
 .external-link svg {
 	width: 16px;
@@ -173,7 +214,7 @@ svg {
 	transform: rotate(-40deg);
 }
 .masthead-label {
-	color: var(--desk-muted);
+	color: var(--muted);
 	font-size: 14px;
 	text-align: right;
 }
@@ -183,14 +224,16 @@ svg {
 	align-items: center;
 	justify-content: space-between;
 	gap: 8px 16px;
-	padding-block: 20px 28px;
-	border-top: 1px solid var(--desk-line);
-	color: var(--desk-muted);
+	padding-block: 24px 32px;
+	color: var(--muted);
 	font-size: 14px;
 }
 .colophon .external-link {
-	color: var(--desk-muted);
+	color: var(--muted);
 	font-weight: 500;
+}
+.colophon .external-link:hover {
+	color: var(--text);
 }
 
 /* ---------- desk layout ---------- */
@@ -203,7 +246,7 @@ svg {
 	align-content: start;
 	align-items: start;
 	gap: clamp(28px, 4vw, 56px);
-	padding-block: clamp(28px, 5vw, 56px) 64px;
+	padding-block: clamp(16px, 4vw, 40px) 72px;
 }
 .form-column {
 	position: sticky;
@@ -213,7 +256,7 @@ svg {
 	min-width: 0;
 	display: flex;
 	flex-direction: column;
-	gap: 14px;
+	gap: 16px;
 	scroll-margin-top: 16px;
 }
 
@@ -223,27 +266,15 @@ svg {
 	position: relative;
 	display: flex;
 	flex-direction: column;
-	gap: 18px;
-	padding: 24px;
-	border: 1px solid var(--desk-line);
-	background: var(--form);
-}
-.form-number,
-.field-label {
-	margin: 0;
-	color: var(--desk-muted);
-	font-size: 12px;
-	font-weight: 600;
-	letter-spacing: 0.08em;
-	text-transform: uppercase;
-}
-.form-number {
-	padding-bottom: 12px;
-	border-bottom: 1px solid var(--desk-line);
+	gap: 20px;
+	padding: 28px 24px 16px;
+	background: var(--form-stock);
 }
 .hr-form h1 {
 	margin: 0;
-	color: var(--title);
+	padding-bottom: 16px;
+	border-bottom: 3px solid var(--navy);
+	color: var(--navy);
 	font-size: clamp(30px, 3.2vw, 36px);
 	font-stretch: 125%;
 	font-weight: 800;
@@ -256,31 +287,61 @@ svg {
 	font-size: 16px;
 	line-height: 1.55;
 }
+
+/* A printed form cell: the label sits in its top corner. */
 .field {
+	position: relative;
 	display: flex;
 	flex-direction: column;
-	gap: 8px;
+	gap: 6px;
+	padding: 10px 14px 14px;
+	border: 1px solid var(--rule);
+	background: var(--field-stock);
+	transition:
+		border-color 160ms var(--ease-out),
+		background-color 160ms var(--ease-out);
+}
+.field:has(.file-pick:hover:not(:disabled)) {
+	border-color: var(--navy);
+	background: #ffffff;
+}
+.field-label {
+	color: var(--navy);
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1.3;
 }
 .file-pick {
 	display: flex;
 	align-items: center;
 	gap: 12px;
 	width: 100%;
-	padding: 16px;
-	border: 1.5px dashed var(--desk-line);
-	background: var(--field);
-	color: var(--desk-ink);
+	padding: 4px 0 0;
+	border: 0;
+	background: none;
+	color: var(--text);
 	font-size: 16px;
 	text-align: left;
-	transition: border-color 160ms;
+}
+/* The whole cell is the target, and the focus ring wraps the cell. */
+.file-pick::after {
+	content: "";
+	position: absolute;
+	inset: -1px;
+}
+.file-pick:focus-visible {
+	outline: none;
+}
+.file-pick:focus-visible::after {
+	outline: 2px solid var(--focus);
+	outline-offset: 3px;
 }
 .file-pick strong {
+	color: var(--navy);
 	font-weight: 600;
 	text-decoration: underline;
+	text-decoration-thickness: 1px;
 	text-underline-offset: 3px;
-}
-.file-pick:hover:not(:disabled) {
-	border-color: var(--title);
 }
 .file-pick:disabled {
 	opacity: 0.6;
@@ -289,15 +350,13 @@ svg {
 .file-chip > svg {
 	width: 22px;
 	height: 22px;
-	color: var(--title);
+	color: var(--navy);
 }
 .file-chip {
 	display: flex;
 	align-items: center;
 	gap: 12px;
-	padding: 10px 8px 10px 14px;
-	border: 1px solid var(--desk-line);
-	background: var(--field);
+	margin-right: -8px;
 }
 .file-chip-text {
 	flex: 1;
@@ -313,22 +372,25 @@ svg {
 	overflow-wrap: anywhere;
 }
 .file-chip-text span {
-	color: var(--desk-muted);
+	color: var(--muted);
 	font-size: 13px;
 }
 .icon-button {
 	flex-shrink: 0;
 	display: inline-grid;
 	place-items: center;
-	width: 36px;
-	height: 36px;
+	width: 40px;
+	height: 40px;
 	border: 0;
 	background: transparent;
-	color: var(--desk-muted);
+	color: var(--muted);
+	transition:
+		background-color 160ms var(--ease-out),
+		color 160ms var(--ease-out);
 }
 .icon-button:hover {
-	background: var(--desk);
-	color: var(--desk-ink);
+	background: rgba(27, 42, 78, 0.08);
+	color: var(--navy);
 }
 .icon-button svg {
 	width: 18px;
@@ -337,6 +399,7 @@ svg {
 .notice-error {
 	margin: 0;
 	padding: 10px 12px;
+	border: 1px solid rgba(143, 35, 24, 0.28);
 	background: var(--error-bg);
 	color: var(--error-ink);
 	font-size: 14px;
@@ -347,30 +410,52 @@ svg {
 	align-items: center;
 	justify-content: center;
 	gap: 10px;
-	padding: 14px 18px;
+	min-height: 50px;
+	padding: 12px 20px;
 	border: 0;
-	background: var(--button);
-	color: var(--button-ink);
+	background: var(--button-bg);
+	color: var(--button-fg);
 	font-size: 16px;
 	font-weight: 600;
 	text-decoration: none;
-	transition: background 160ms;
+	transition: background-color 160ms var(--ease-out);
 }
 .button-primary:hover:not(:disabled) {
-	background: var(--button-hover);
+	background: var(--button-hover-bg);
+}
+.button-primary:active:not(:disabled) {
+	transform: translateY(1px);
 }
 .button-primary:disabled {
 	cursor: progress;
-	opacity: 0.7;
+	opacity: 0.72;
 }
 .button-primary svg {
 	width: 18px;
 	height: 18px;
 }
 .form-fine {
-	margin: 0;
-	color: var(--desk-muted);
+	margin: -6px 0 0;
+	color: var(--muted);
 	font-size: 14px;
+}
+.form-id {
+	margin: 8px 0 0;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 4px 12px;
+	padding-top: 10px;
+	border-top: 1px solid var(--line);
+	color: var(--muted);
+	font-size: 12px;
+}
+.form-id strong {
+	color: var(--navy);
+	font-size: 14px;
+	font-stretch: 125%;
+	font-weight: 800;
 }
 .drop-overlay {
 	position: absolute;
@@ -381,9 +466,9 @@ svg {
 	align-items: center;
 	justify-content: center;
 	gap: 8px;
-	border: 2px dashed var(--title);
-	background: var(--form);
-	color: var(--title);
+	border: 2px dashed var(--navy);
+	background: var(--form-stock);
+	color: var(--navy);
 	text-align: center;
 	pointer-events: none;
 }
@@ -397,6 +482,7 @@ svg {
 	font-weight: 800;
 }
 .drop-overlay span {
+	color: var(--muted);
 	font-size: 14px;
 }
 
@@ -405,37 +491,46 @@ svg {
 .letter-status {
 	min-height: 22px;
 	margin: 0;
-	color: var(--desk-muted);
+	color: var(--muted);
 	font: 14px/22px var(--font-type);
 }
 /* Stays mounted so screen readers announce it, but takes no room at rest. */
 .letter-status:empty {
 	min-height: 0;
-	margin-bottom: -14px;
+	margin-bottom: -16px;
 }
 .letter {
 	position: relative;
 	padding: clamp(24px, 5vw, 56px) clamp(20px, 5vw, 60px) clamp(28px, 5vw, 52px);
-	background: var(--paper);
-	color: var(--paper-ink);
-	box-shadow:
-		0 1px 2px var(--paper-shadow),
-		0 22px 44px -22px var(--paper-drop);
+	background: var(--letter-stock);
 }
 .letter.is-stamped {
 	padding-bottom: clamp(96px, 12vw, 120px);
+	/* Lands as the stamp hits; see .stamp. */
+	animation: sheet-give 360ms 220ms var(--ease-out) both;
 }
+/* Letterhead rule: a heavy line over a hairline. */
 .letterhead {
+	position: relative;
 	display: flex;
 	flex-wrap: wrap;
 	align-items: flex-end;
 	justify-content: space-between;
 	gap: 10px 16px;
 	padding-bottom: 12px;
-	border-bottom: 3px solid var(--letterhead);
+	border-bottom: 3px solid var(--navy);
+}
+.letterhead::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: -7px;
+	height: 1px;
+	background: var(--navy);
 }
 .letterhead-name {
-	color: var(--letterhead);
+	color: var(--navy);
 	font-size: clamp(26px, 3.4vw, 36px);
 	font-stretch: 125%;
 	font-weight: 900;
@@ -443,13 +538,13 @@ svg {
 	letter-spacing: 0.02em;
 }
 .letterhead-address {
-	color: var(--paper-muted);
+	color: var(--muted);
 	font-size: 12px;
 	line-height: 1.45;
 	letter-spacing: 0.02em;
 }
 .letter-meta {
-	margin: 24px 0 0;
+	margin: 28px 0 0;
 	display: flex;
 	flex-direction: column;
 	gap: 2px;
@@ -477,7 +572,7 @@ svg {
 	height: 1.1em;
 	margin-left: 2px;
 	vertical-align: -0.2em;
-	background: var(--paper-ink);
+	background: var(--type-ink);
 	animation: caret-blink 1s steps(1) infinite;
 }
 @keyframes caret-blink {
@@ -492,7 +587,7 @@ svg {
 }
 .signature {
 	margin-bottom: -4px;
-	color: var(--letterhead);
+	color: var(--pen-ink);
 	font: 58px/1 var(--font-sign);
 }
 .signatory {
@@ -501,9 +596,14 @@ svg {
 }
 .enclosure {
 	margin: 18px 0 0;
-	color: var(--paper-muted);
+	color: var(--muted);
 	font: 14px var(--font-type);
 }
+
+/*
+ * The one authored moment: the stamp drops onto the page and the sheet gives
+ * a little under it.
+ */
 .stamp {
 	position: absolute;
 	right: clamp(16px, 5vw, 56px);
@@ -513,15 +613,15 @@ svg {
 	align-items: center;
 	gap: 2px;
 	padding: 8px 14px;
-	border: 4px double var(--stamp);
-	color: var(--stamp);
+	border: 4px double var(--stamp-ink);
+	color: var(--stamp-ink);
 	font-stretch: 75%;
 	text-transform: uppercase;
 	opacity: 0.9;
 	mix-blend-mode: multiply;
 	filter: url(#stamp-ink);
 	transform: rotate(-9deg);
-	animation: stamp-press 420ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+	animation: stamp-drop 240ms cubic-bezier(0.5, 0, 0.9, 0.5) both;
 	pointer-events: none;
 }
 .stamp-line {
@@ -536,17 +636,19 @@ svg {
 	letter-spacing: 0.03em;
 	white-space: nowrap;
 }
-@keyframes stamp-press {
+@keyframes stamp-drop {
 	from {
 		opacity: 0;
-		transform: rotate(-9deg) scale(1.25);
-	}
-	60% {
-		opacity: 0.95;
+		transform: rotate(-9deg) scale(1.4);
 	}
 	to {
 		opacity: 0.9;
 		transform: rotate(-9deg) scale(1);
+	}
+}
+@keyframes sheet-give {
+	30% {
+		transform: translateY(2px);
 	}
 }
 .letter-actions {
@@ -558,16 +660,20 @@ svg {
 	display: inline-flex;
 	align-items: center;
 	gap: 8px;
-	padding: 10px 14px;
-	border: 1px solid var(--desk-line);
-	background: var(--form);
-	color: var(--desk-ink);
+	min-height: 44px;
+	padding: 10px 16px;
+	border: 1px solid var(--line);
+	background: transparent;
+	color: var(--text);
 	font-size: 15px;
 	font-weight: 600;
-	transition: border-color 160ms;
+	transition:
+		border-color 160ms var(--ease-out),
+		background-color 160ms var(--ease-out);
 }
 .button-secondary:hover {
-	border-color: var(--title);
+	border-color: var(--text);
+	background: rgba(236, 230, 214, 0.07);
 }
 .button-secondary svg {
 	width: 18px;
@@ -577,10 +683,13 @@ svg {
 /* A letter inside the share preview. */
 .letter.is-compact {
 	padding: 20px 20px 24px;
-	box-shadow: 0 1px 2px var(--paper-shadow);
+	box-shadow:
+		0 1px 1px var(--shadow-contact),
+		0 12px 24px -12px var(--shadow-cast);
 }
 .letter.is-compact.is-stamped {
 	padding-bottom: 92px;
+	animation: none;
 }
 .letter.is-compact .letterhead-name {
 	font-size: 22px;
@@ -606,10 +715,11 @@ svg {
 	width: min(640px, calc(100% - 32px));
 	max-height: calc(100dvh - 32px);
 	padding: 24px;
-	border: 1px solid var(--desk-line);
-	background: var(--form);
-	color: var(--desk-ink);
-	box-shadow: 0 24px 80px rgba(10, 15, 25, 0.35);
+	border: 0;
+	background: var(--form-stock);
+	box-shadow:
+		0 2px 4px var(--shadow-contact),
+		0 32px 80px -24px var(--shadow-cast);
 }
 .share-dialog[open] {
 	display: flex;
@@ -617,8 +727,7 @@ svg {
 	gap: 16px;
 }
 .share-dialog::backdrop {
-	background: rgba(15, 20, 30, 0.55);
-	backdrop-filter: blur(2px);
+	background: rgba(8, 14, 11, 0.66);
 }
 .share-dialog-heading {
 	display: flex;
@@ -626,10 +735,11 @@ svg {
 	justify-content: space-between;
 	gap: 12px;
 	flex-shrink: 0;
+	margin-right: -8px;
 }
 .share-dialog-heading h2 {
 	margin: 0;
-	color: var(--title);
+	color: var(--navy);
 	font-size: 24px;
 	font-stretch: 125%;
 	font-weight: 800;
@@ -638,10 +748,11 @@ svg {
 .share-description,
 .share-copy-status {
 	margin: 0;
-	color: var(--desk-muted);
+	color: var(--muted);
 	font-size: 14px;
 	line-height: 1.55;
 }
+/* A patch of blotter so the preview sheet reads as paper. */
 .share-preview {
 	min-height: 120px;
 	max-height: 42svh;
@@ -651,8 +762,8 @@ svg {
 	flex-direction: column;
 	gap: 16px;
 	padding: 16px;
-	border: 1px solid var(--desk-line);
-	background: var(--desk);
+	background: var(--blotter);
+	scrollbar-color: #4b5d55 var(--blotter);
 }
 .share-link-controls {
 	display: flex;
@@ -661,19 +772,18 @@ svg {
 	flex-shrink: 0;
 }
 .share-link-controls label {
-	color: var(--desk-muted);
-	font-size: 12px;
+	color: var(--navy);
+	font-size: 13px;
 	font-weight: 600;
-	letter-spacing: 0.08em;
-	text-transform: uppercase;
 }
 .share-link-controls textarea {
 	width: 100%;
 	resize: none;
 	padding: 10px 12px;
-	border: 1px solid var(--desk-line);
-	background: var(--field);
-	color: var(--desk-ink);
+	border: 1px solid var(--rule);
+	background: var(--field-stock);
+	color: var(--text);
+	caret-color: var(--navy);
 	font: 13px/1.5 var(--font-type);
 	overflow-wrap: anywhere;
 }
@@ -691,11 +801,11 @@ svg {
 	display: flex;
 	flex-direction: column;
 	gap: 20px;
-	padding-block: clamp(28px, 5vw, 56px) 64px;
+	padding-block: clamp(16px, 4vw, 40px) 72px;
 }
 .shared-note {
 	margin: 0;
-	color: var(--desk-muted);
+	color: var(--muted);
 	font-size: 14px;
 }
 .shared-cta {
@@ -703,7 +813,6 @@ svg {
 }
 .shared-error h1 {
 	margin: 0 0 8px;
-	color: var(--title);
 	font-size: clamp(28px, 4vw, 36px);
 	font-stretch: 125%;
 	font-weight: 800;
@@ -712,6 +821,7 @@ svg {
 }
 .shared-error p {
 	margin: 0;
+	color: var(--muted);
 	font-size: 16px;
 }
 
@@ -734,12 +844,11 @@ svg {
 	.wordmark {
 		font-size: 18px;
 	}
-	.wordmark img {
-		width: 28px;
-		height: 28px;
+	.brand-mark {
+		height: 24px;
 	}
 	.hr-form {
-		padding: 20px 18px;
+		padding: 22px 18px 14px;
 	}
 	.signature {
 		font-size: 50px;
